@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Robotics Minor – Internal Marks</title>
+  <meta name="description" content="Check your Mobile Robotics Minor internal series exam marks by entering your roll number." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-start: #0f0c29;
+      --bg-mid:   #302b63;
+      --bg-end:   #24243e;
+      --glass:    rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --accent:   #7f5af0;
+      --accent-glow: rgba(127, 90, 240, 0.35);
+      --success:  #2cb67d;
+      --danger:   #e53170;
+      --text:     #fffffe;
+      --text-muted: #94a1b2;
+      --radius:   16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* Animated blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .4;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: var(--accent);
+      top: -120px; left: -100px;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: #e45aba;
+      bottom: -80px; right: -60px;
+      animation: float 14s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes float {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
+    }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 40px 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+      animation: slideUp .6s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header .icon {
+      font-size: 44px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bob 3s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-6px); }
+    }
+    .header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #7f5af0, #e45aba);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.3;
+    }
+    .header p {
+      color: var(--text-muted);
+      font-size: .88rem;
+      margin-top: 6px;
+    }
+
+    /* ── Form ─────────────────────────────────────────────── */
+    .form-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .form-group input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      font-family: inherit;
+      font-size: .95rem;
+      outline: none;
+      transition: border .25s, box-shadow .25s;
+    }
+    .form-group input::placeholder { color: var(--text-muted); }
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-group button {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .25s;
+      white-space: nowrap;
+    }
+    .form-group button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .form-group button:active { transform: scale(.97); }
+
+    /* ── Error ─────────────────────────────────────────────── */
+    .error-msg {
+      text-align: center;
+      color: var(--danger);
+      font-size: .85rem;
+      min-height: 22px;
+      margin-bottom: 6px;
+      transition: opacity .3s;
+    }
+
+    /* ── Result ────────────────────────────────────────────── */
+    .result {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn .45s ease both;
+    }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+    .result .student-name {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--success);
+    }
+
+    .result table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+    }
+    .result table tr {
+      background: rgba(255,255,255,.04);
+      border-radius: 10px;
+      transition: background .2s;
+    }
+    .result table tr:hover { background: rgba(255,255,255,.08); }
+
+    .result table td {
+      padding: 12px 16px;
+      font-size: .92rem;
+    }
+    .result table td:first-child {
+      color: var(--text-muted);
+      font-weight: 500;
+      border-radius: 10px 0 0 10px;
+      width: 48%;
+    }
+    .result table td:last-child {
+      font-weight: 700;
+      text-align: right;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Attendance badge */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .badge--good { background: rgba(44,182,125,.18); color: #2cb67d; }
+    .badge--warn { background: rgba(255,183,77,.18);  color: #ffb74d; }
+    .badge--low  { background: rgba(229,49,112,.18);  color: #e53170; }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: .75rem;
+      opacity: .6;
+    }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .card { padding: 28px 18px; }
+      .form-group { flex-direction: column; }
+      .form-group button { width: 100%; }
+      .header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card" id="main-card">
+    <div class="header">
+      <span class="icon">🤖</span>
+      <h1>Mobile Robotics Minor<br/>Internal Marks</h1>
+      <p>Even Semester 2025-26 &mdash; Series Exam Results</p>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="rollInput" placeholder="Enter your Roll Number" autocomplete="off" spellcheck="false" />
+      <button id="searchBtn" type="button">Look Up</button>
+    </div>
+    <p class="error-msg" id="errorMsg"></p>
+
+    <div class="result" id="resultSection">
+      <p class="student-name" id="studentName"></p>
+      <table>
+        <tr><td>Roll Number</td><td id="rRoll">–</td></tr>
+        <tr><td>Series 1</td><td id="rS1">–</td></tr>
+        <tr><td>Series 2</td><td id="rS2">–</td></tr>
+        <tr><td>Total (out of 25)</td><td id="rTotal">–</td></tr>
+        <tr><td>Attendance</td><td id="rAtt">–</td></tr>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">College of Engineering Trivandrum &bull; CET</footer>
+
+<script>
+/* ── Embedded student data ────────────────────────────── */
+const DATA = {
+  "TVE23AE060": { name:"Shriram Papu", s1:"15", s2:"25", total:"12.5", att:"66.67" },
+  "TVE23CE001": { name:"Aanchal K Nirmal", s1:"ab", s2:"ab", total:"0", att:"0" },
+  "TVE23CE038": { name:"Aparna B", s1:"ab", s2:"ab", total:"0", att:"0" },
+  "TVE23CS093": { name:"MINHAK M", s1:"ab", s2:"ab", total:"0", att:"0" },
+  "TVE23EC012": { name:"Angel Maria Bijoy", s1:"37", s2:"32", total:"21.56", att:"55.56" },
+  "TVE23EE001": { name:"Aadith Tom Skaria", s1:"20", s2:"31", total:"15.94", att:"55.56" },
+  "TVE23EE051": { name:"Dhiya Theres Joshy", s1:"25", s2:"33", total:"18.13", att:"44.44" },
+  "TVE23EE101": { name:"Naseeh Ameen", s1:"21", s2:"34", total:"17.19", att:"44.44" },
+  "TVE23EE102": { name:"Navaneeth TP", s1:"ab", s2:"ab", total:"0", att:"0" },
+  "TVE23EE108": { name:"Niveditha S Nambiar", s1:"23", s2:"29", total:"16.25", att:"44.44" },
+  "TVE23EE123": { name:"Shreyas M K", s1:"15", s2:"31", total:"14.38", att:"55.56" },
+  "TVE23EE127": { name:"Thejas M Ranjith", s1:"20", s2:"25", total:"14.06", att:"77.78" },
+  "TVE231E012": { name:"Arjunraj", s1:"14", s2:"20", total:"10.63", att:"55.56" },
+  "TVE231E036": { name:"Meenakshi D M", s1:"8", s2:"8", total:"5", att:"44.44" },
+  "TVE231E037": { name:"Mohamed Safwaan P S", s1:"24", s2:"34", total:"18.13", att:"55.56" },
+  "TVE23ME007": { name:"Abhinav U", s1:"12", s2:"15", total:"8.44", att:"55.56" },
+  "TVE23ME013": { name:"Adwaith N", s1:"22", s2:"31", total:"16.56", att:"55.56" },
+  "TVE23ME018": { name:"Akshay R", s1:"18", s2:"27", total:"14.06", att:"55.56" },
+  "TVE23ME027": { name:"Anup Giri", s1:"23", s2:"37", total:"18.75", att:"66.67" },
+  "TVE23ME043": { name:"Boney siby", s1:"29", s2:"35", total:"20", att:"33.33" },
+  "TVE23ME047": { name:"Dheeraj M S", s1:"18", s2:"30", total:"15", att:"55.56" },
+  "TVE23ME049": { name:"ELDHOSE REJI", s1:"15", s2:"29", total:"13.75", att:"55.56" },
+  "TVE23ME062": { name:"Hrishil A", s1:"11", s2:"12", total:"7.19", att:"44.44" },
+  "TVE23ME082": { name:"Mehdabin E N", s1:"34", s2:"31", total:"20.31", att:"88.89" },
+  "TVE23ME103": { name:"Nivin CY", s1:"12", s2:"14", total:"8.13", att:"44.44" },
+  "TVE23ME123": { name:"Sherara R", s1:"23", s2:"30", total:"16.56", att:"77.78" },
+  "TVE23ME124": { name:"Shivahari Pradeepkumar", s1:"17", s2:"27", total:"13.75", att:"77.78" },
+  "LTVE23AE076": { name:"Nikhil MM", s1:"20", s2:"26", total:"14.38", att:"66.67" },
+  "LTVE23AE074": { name:"Arjun Omanakuttan", s1:"ab", s2:"25", total:"7.81", att:"38.89" },
+  "LTVE23AE078": { name:"Jayasurya P", s1:"20", s2:"18", total:"11.88", att:"55.56" }
+};
+
+/* Build a case-insensitive lookup */
+const LOOKUP = {};
+for (const key of Object.keys(DATA)) {
+  LOOKUP[key.toUpperCase()] = { roll: key, ...DATA[key] };
+}
+
+/* ── DOM refs ─────────────────────────────────────────── */
+const rollInput     = document.getElementById('rollInput');
+const searchBtn     = document.getElementById('searchBtn');
+const errorMsg      = document.getElementById('errorMsg');
+const resultSection = document.getElementById('resultSection');
+const studentName   = document.getElementById('studentName');
+const rRoll  = document.getElementById('rRoll');
+const rS1    = document.getElementById('rS1');
+const rS2    = document.getElementById('rS2');
+const rTotal = document.getElementById('rTotal');
+const rAtt   = document.getElementById('rAtt');
+
+/* ── Search logic ─────────────────────────────────────── */
+function doSearch() {
+  const query = rollInput.value.trim().toUpperCase();
+  errorMsg.textContent = '';
+  resultSection.style.display = 'none';
+
+  if (!query) {
+    errorMsg.textContent = 'Please enter a roll number.';
+    return;
+  }
+
+  const student = LOOKUP[query];
+  if (!student) {
+    errorMsg.textContent = 'Roll number not found. Please check and try again.';
+    return;
+  }
+
+  /* Populate result */
+  studentName.textContent = student.name;
+  rRoll.textContent  = student.roll;
+  rS1.textContent    = student.s1 === 'ab' ? 'Absent' : student.s1;
+  rS2.textContent    = student.s2 === 'ab' ? 'Absent' : student.s2;
+  rTotal.textContent = student.total;
+
+  /* Attendance badge */
+  const att = parseFloat(student.att);
+  let badgeClass = 'badge--good';
+  if (att < 50)       badgeClass = 'badge--low';
+  else if (att < 75)  badgeClass = 'badge--warn';
+
+  rAtt.innerHTML = `<span class="badge ${badgeClass}">${student.att}%</span>`;
+
+  /* Reveal with fresh animation */
+  resultSection.style.display = 'block';
+  resultSection.style.animation = 'none';
+  resultSection.offsetHeight;            /* reflow */
+  resultSection.style.animation = '';
+}
+
+searchBtn.addEventListener('click', doSearch);
+rollInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+
+/* Auto-focus the input */
+rollInput.focus();
+</script>
+
+</body>
+</html>
